@@ -87,7 +87,7 @@ vim.opt.swapfile = false
 
 -- Don't wrap long lines to the next screen line
 -- Instead, you scroll horizontally to see the rest of the line
-vim.opt.wrap = false
+vim.opt.wrap = true
 
 -- Keep at least 8 lines visible above and below the cursor when scrolling
 -- This prevents the cursor from reaching the very edge of the screen
@@ -147,15 +147,24 @@ vim.api.nvim_set_hl(0, "LineNr", { fg = "#b0b0b0" })
 -- This gives you visual feedback so you can see exactly what was copied
 -- `higroup = 'IncSearch'` controls the highlight color (uses the IncSearch color)
 -- `timeout = 100` means the highlight disappears after 100 milliseconds
-vim.api.nvim_create_autocmd("TextYankPost", {  -- Listen for the "text was yanked" event
-    callback = function()                       -- Run this function when the event fires
-        vim.highlight.on_yank({                 -- Trigger the yank highlight
-            higroup = "IncSearch",              -- Use the IncSearch highlight color
-            timeout = 100,                      -- Highlight lasts for 100ms
+-- vim.api.nvim_create_autocmd("TextYankPost", {  -- Listen for the "text was yanked" event
+--     callback = function()                       -- Run this function when the event fires
+--         vim.highlight.on_yank({                 -- Trigger the yank highlight
+--             higroup = "IncSearch",              -- Use the IncSearch highlight color
+--             timeout = 100,                      -- Highlight lasts for 100ms
+--         })
+--     end,
+-- })
+
+-- Highlight yanked text for 100 milliseconds
+vim.api.nvim_create_autocmd("TextYankPost", {
+    callback = function()
+        vim.hl.hl_op({
+            higroup = "IncSearch",
+            timeout = 100,
         })
     end,
 })
-
 
 -- Disable auto comment continuation (// on new lines)
 vim.api.nvim_create_autocmd("FileType", {

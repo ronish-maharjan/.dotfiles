@@ -1,7 +1,9 @@
 -- Leader key set
 vim.g.mapleader = " "
 
+
 --- Utility keymaps
+
 --vim.keymap.set("n","<C-n>","<cmd>Ex<CR>",{desc="open netrw"})
 vim.keymap.set("n", "<C-n>", "<cmd>Oil<CR>", { desc = "Open oil" })
 vim.keymap.set("n","<leader>r","<cmd>write| source %<CR>",{desc="Sourcing the config"})
@@ -21,6 +23,7 @@ vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll down and center cursor"
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up and center cursor" })
 vim.keymap.set("n", "n", "nzzzv", { desc = "Next search result (centered)" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous search result (centered)" })
+vim.keymap.set("n", "<C-S-l>", function() vim.api.nvim_buf_clear_namespace( 0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1) end, { desc = "Clear multicursors" })
 
 --- Plugins Bindings
 
